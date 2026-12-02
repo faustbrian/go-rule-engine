@@ -316,7 +316,7 @@ func TestMissingNullResolvesAbsentOperandsToNull(t *testing.T) {
 		t.Fatalf("Evaluate(null = int) = %#v", result)
 	}
 	var engineError *ruleengine.Error
-	if !errorAs(result.Errors[0], &engineError) {
+	if !errorAs(result.Errors[0], &engineError) || engineError == nil {
 		t.Fatalf("error type = %T", result.Errors[0])
 	}
 	if cause, ok := engineError.Cause(); !ok || cause != ruleengine.CodeTypeMismatch {
@@ -365,7 +365,7 @@ func TestCustomOperatorsReceiveNullOnlyUnderMissingNull(t *testing.T) {
 	}}
 	result := compileSet(t, compiler, set).Evaluate(context.Background(), ruleengine.Context{})
 	var engineError *ruleengine.Error
-	if result.Decision != ruleengine.Indeterminate || len(result.Errors) != 1 || !errorAs(result.Errors[0], &engineError) {
+	if result.Decision != ruleengine.Indeterminate || len(result.Errors) != 1 || !errorAs(result.Errors[0], &engineError) || engineError == nil {
 		t.Fatalf("Evaluate(strict) = %#v", result)
 	}
 	if cause, ok := engineError.Cause(); !ok || cause != ruleengine.CodeTypeMismatch {
@@ -535,7 +535,7 @@ func TestRuleErrorCausePreservesEngineCode(t *testing.T) {
 	wantCauses := map[int]ruleengine.Code{1: ruleengine.CodeTypeMismatch}
 	for index, failure := range result.Errors {
 		var engineError *ruleengine.Error
-		if !errorAs(failure, &engineError) || engineError.Code() != ruleengine.CodeEvaluation || failure.Error() != "evaluation_error: rule evaluation failed" {
+		if !errorAs(failure, &engineError) || engineError == nil || engineError.Code() != ruleengine.CodeEvaluation || failure.Error() != "evaluation_error: rule evaluation failed" {
 			t.Fatalf("Errors[%d] = %v", index, failure)
 		}
 		cause, ok := engineError.Cause()
