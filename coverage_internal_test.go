@@ -412,7 +412,10 @@ func TestCacheFailureAndReplacementBranches(t *testing.T) {
 		t.Fatalf("CompileCached(canceled) error = %v", err)
 	}
 
-	cache, _ := NewMemoryPlanCache(1)
+	cache, cacheErr := NewMemoryPlanCache(1)
+	if cacheErr != nil {
+		t.Fatal(cacheErr)
+	}
 	if _, _, err := cache.Get(context.Background(), ""); !IsCode(err, CodeCache) {
 		t.Fatal(err)
 	}

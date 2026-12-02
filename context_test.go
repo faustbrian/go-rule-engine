@@ -50,6 +50,9 @@ func TestContextCopiesMutableInputAndOutput(t *testing.T) {
 	items[0] = ruleengine.String("also-mutated")
 
 	second, _ := context.Lookup(path).ListValue()
+	if len(second) == 0 {
+		t.Fatal("stored list is empty")
+	}
 	if got, _ := second[0].StringValue(); got != "fragile" {
 		t.Fatalf("stored label = %q, want fragile", got)
 	}

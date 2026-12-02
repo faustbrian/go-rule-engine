@@ -51,7 +51,7 @@ func TestDecimalOperatorRelationalProperties(t *testing.T) {
 	}
 	configuration := &quick.Config{
 		MaxCount: 2_000,
-		Rand:     rand.New(rand.NewSource(1)), //nolint:gosec // Deterministic property corpus, not security randomness.
+		Rand:     rand.New(rand.NewSource(1)),
 	}
 	if err := quick.Check(property, configuration); err != nil {
 		t.Fatal(err)

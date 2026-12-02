@@ -27,6 +27,9 @@ func TestSharedListStorageStaysImmutable(t *testing.T) {
 	if items, _ := outer.ListValue(); len(items) == 2 {
 		items[0] = ruleengine.String("mutated ListValue")
 		nested, _ := items[1].ListValue()
+		if len(nested) == 0 {
+			t.Fatal("nested list is empty")
+		}
 		nested[0] = ruleengine.String("mutated nested")
 	}
 	if items, ok := outer.Interface().([]ruleengine.Value); ok {
@@ -47,6 +50,9 @@ func TestSharedListStorageStaysImmutable(t *testing.T) {
 		t.Fatalf("literal list changed: %v, %v", matched, err)
 	}
 	inner, _ := want.ListValue()
+	if len(inner) != 2 {
+		t.Fatalf("want list = %#v", inner)
+	}
 	if contains, err := ruleengine.Compare(ruleengine.OpContains, literal, ruleengine.Literal(inner[1])).Evaluate(context.Background(), facts); err != nil || !contains {
 		t.Fatalf("nested list membership = %v, %v", contains, err)
 	}

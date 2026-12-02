@@ -169,7 +169,10 @@ func TestMemoryPlanCacheHonorsCancellationAndInputValidation(t *testing.T) {
 	if _, err := ruleengine.NewMemoryPlanCache(0); err == nil {
 		t.Fatal("NewMemoryPlanCache(0) error = nil")
 	}
-	cache, _ := ruleengine.NewMemoryPlanCache(1)
+	cache, cacheErr := ruleengine.NewMemoryPlanCache(1)
+	if cacheErr != nil {
+		t.Fatal(cacheErr)
+	}
 	canceled, cancel := context.WithCancel(context.Background())
 	cancel()
 	if err := cache.Put(canceled, "key", ruleengine.Plan{}); err == nil {
