@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "measurement_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "fe5c97e5c1cd3a82143b8d7256f2250e3bb0cca80c69b5c3be8c76bc6d801b7e",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "property_test.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "402adfc1992c35859af3b9c15914d9b2b24b0f13fc9f2640fcbcab4b82a95df7",
+      "count": 1
+    }
+  ]
+}

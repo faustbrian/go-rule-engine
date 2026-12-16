@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "concurrency_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "3c2b61d6a2d11c1324b188f88ecb33c666c934f2a1640a1861432dfa5f3ea556",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "relations_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "a953099a08aeafffae15269b544bdf0625e4b249d2331aa13e7b864c89c73f38",
+      "count": 1
+    }
+  ]
+}

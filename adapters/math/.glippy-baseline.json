@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "fuzz_test.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "f2809dbcdd918115647114d72cd640ba0846eb21e97554de1632cc64e5700d92",
+      "count": 1
+    }
+  ]
+}
