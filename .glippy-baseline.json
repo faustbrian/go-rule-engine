@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "defer-in-loop",
+      "path": "cache_policy_context_test.go",
+      "message_key": "defer-in-loop",
+      "source_fingerprint": "0fb33f7111d03e17903d08f36400d01bd1e72d7aa10b288669c841c21bd60aa6",
+      "count": 1
+    },
+    {
+      "rule_id": "defer-in-loop",
+      "path": "cache_policy_context_test.go",
+      "message_key": "defer-in-loop",
+      "source_fingerprint": "4952202bb2308403972523692fcf03c1c88b1a36f0e173b7eb976d1068acc6a2",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "order_missing_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "a62b761bd40943bb76eaa0d666d26e7a449725f2f1647bfef4e02283297b388e",
+      "count": 9
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "order_missing_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "ec65a62823c6c297bf986483bb6a53c27a147a3fc0deb701c73386e882c843ce",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "order_missing_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "fc959c16b088615a07eb3141a68fdc87948b6baca78b42bda7a4cc9654e4b3f5",
+      "count": 1
+    }
+  ]
+}
