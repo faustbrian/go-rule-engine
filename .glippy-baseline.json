@@ -35,6 +35,34 @@
       "message_key": "nil-dereference",
       "source_fingerprint": "fc959c16b088615a07eb3141a68fdc87948b6baca78b42bda7a4cc9654e4b3f5",
       "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "path.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "5247d489d22d1912aa75ef705c6b05cf288db3fb8a57941273dc4486fb8a12e5",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "0c987f3e710e12e2a5eeec0af6b353ee132033847e6680d2309b180c0d19191f",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "1c0902e87b09d50790ec9a8e78a05b1914a892bf4be5113062c21cda4512c652",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "8a1843082911cc1c188909d62c15d0980c9411f2cfaccbe360d425a6bc77751b",
+      "count": 1
     }
   ]
 }
