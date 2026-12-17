@@ -101,11 +101,6 @@ The module exports no dedicated test helper. Tests can construct fresh
 operators with `Operators` or `OperatorsWithLimits` and use the root rule
 engine's ordinary compiler and context APIs without global setup.
 
-Shared package-selection and ownership guidance is in the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md).
-The adapter belongs to the
-[Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## License
 
 MIT. See [LICENSE](LICENSE).

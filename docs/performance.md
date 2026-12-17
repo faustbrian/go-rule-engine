@@ -23,9 +23,8 @@ its fixed per-call allocations. A custom operator that scans the list with
 `TestCustomOperatorListAccessDoesNotAllocate` keep these properties executable.
 
 Run `GOWORK=off go test -run '^$' -bench . -benchmem -benchtime=1s .`
-for focused local numbers. The explicit `make check-full` route retains all
-module benchmarks and the competitor campaign; run only the latter with
-`make -f verification/package.mk competitors BENCH_TIME=1s`. The separate
+for focused local numbers. Run the competitor campaign with
+`verification/check-competitors.sh 1s`. The separate
 competitor benchmark pins maintained engines and reports setup boundaries so
 unlike work is not presented as equivalent.
 

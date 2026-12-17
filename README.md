@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-rule-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-rule-engine/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-rule-engine/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
-[![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-rule-engine/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-rule-engine/v2)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-rule-engine?sort=semver)](https://github.com/faustbrian/go-rule-engine/releases)
@@ -125,26 +123,13 @@ that requires shutdown. Applications own any resolver I/O and its lifecycle.
 ## Verification
 
 `GOWORK=off go test ./...` runs standalone deterministic tests and fuzz seeds
-in the selected module. `make check` and `make ci` use the public Tools v2.1.1
-verifier's bounded local route, including the selected context/cache/operator
-race; changed-source CI adds causally selected fuzz smoke. `make check-full`
-retains the original full coverage, race, mutation, nine native fuzz targets,
-integration, API, security, docs and benchmark campaigns. See
-[contributor routes](CONTRIBUTING.md#verification) for focused active fuzzing
-and optional local mutation.
-
-Full root coverage collects real profiles in evidence mode; optional adapters
-retain exact coverage. Counts do not certify behavioral adequacy or release
-readiness. See the [tooling route](CONTRIBUTING.md#repository-tooling).
+in the selected module. `scripts/check.sh` runs the same checks as CI. See
+[contributor routes](CONTRIBUTING.md#verification) for focused active fuzzing.
 
 The module requires Go 1.27.0 and has no runtime dependencies.
 Exact decimal, temporal-period, and measurement adapters live in isolated
 nested modules described in the [extension guide](docs/extensions.md), so core
 consumers do not inherit their dependency graphs.
-
-For shared construction, ownership, lifecycle, and composition guidance, see
-the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
 
 ## License
 
@@ -153,8 +138,3 @@ MIT. See [LICENSE](LICENSE).
 ## Documentation navigation
 
 [Complete documentation map](docs/README.md#complete-documentation-map) · [Current source package map](docs/package-map.md)
-
-Use the [versioned ecosystem entry](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md) for package
-selection. The [frozen compatibility cohort](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/compatibility-sets.md)
-is separate from current package releases and unpublished source changes.
-Adopting them does not silently update that cohort.

@@ -47,7 +47,6 @@ add a competitor dependency to the root or adapter modules.
 - [Security policy](../../SECURITY.md)
 - [Support policy](../../SUPPORT.md)
 - [License](../../LICENSE)
-- [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
 
-This harness belongs only in the Golib engineering inventory. Consumers should
+This harness is internal engineering tooling. Consumers should
 start with the public [`go-rule-engine` module](../../README.md).
