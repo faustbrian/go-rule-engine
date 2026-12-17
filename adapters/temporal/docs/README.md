@@ -23,7 +23,6 @@
 
 - [Changelog](../CHANGELOG.md)
 - [Parent package documentation](../../../docs/README.md)
-- [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection)
 
 Choose the next guide in the [documentation index](../../../docs/README.md)
 or return to the [repository entry](../../../README.md) for installation and ownership.

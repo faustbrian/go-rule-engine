@@ -107,11 +107,6 @@ semantics form the v1 persistence contract. The module exports no dedicated
 test helper; tests can construct fresh operators and exact `time.Time` or
 `instant.Period` values without global setup.
 
-Shared package-selection and ownership guidance is in the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md).
-The adapter belongs to the
-[Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## License
 
 MIT. See [LICENSE](LICENSE).

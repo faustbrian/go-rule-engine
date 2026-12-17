@@ -1,6 +1,6 @@
 # Documentation
 
-[Repository entry](../README.md) · [Versioned ecosystem](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
+[Repository entry](../README.md)
 
 ## Getting started
 
@@ -49,7 +49,6 @@
 - [Security reporting](../SECURITY.md)
 - [Release history](../CHANGELOG.md)
 - [License](../LICENSE)
-- [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection)
 
 ## Complete documentation map
 
@@ -89,6 +88,5 @@
 - [Quick start](quickstart.md) — `docs/quickstart.md`
 - [Rule sets](rule-sets.md) — `docs/rule-sets.md`
 - [Security](security.md) — `docs/security.md`
-- [Source documentation audit](source-documentation-audit.md) — `docs/source-documentation-audit.md`
 - [Threat model](threat-model.md) — `docs/threat-model.md`
 - [Types and coercion](types-and-coercion.md) — `docs/types-and-coercion.md`

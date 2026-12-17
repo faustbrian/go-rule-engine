@@ -106,11 +106,6 @@ and security guidance applies to persisted or otherwise hostile values.
 
 Release history is in the [Changelog](CHANGELOG.md).
 
-Shared package-selection and ownership guidance is in the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md).
-The adapter belongs to the
-[Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
 This module follows Semantic Versioning. Its persisted `quantity:v1` tag
 grammar, operator names, exact
 conversion policy, and error categories are compatibility contracts. The
@@ -124,8 +119,7 @@ GOWORK=off go test ./...
 ```
 
 Run this command from this module directory. From the repository root,
-`golib check --local --module adapters/measurement` selects its bounded
-verifier route; `make check-full` retains all modules' explicit full campaigns.
+`scripts/check.sh` runs the same checks as CI for every module.
 
 ## License
 
