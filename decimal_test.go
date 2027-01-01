@@ -368,6 +368,9 @@ func FuzzDecimal(f *testing.F) {
 			return
 		}
 		want := leftRat.Cmp(rightRat)
+		if ruleengine.DistinctScalars(leftValue, rightValue) != (want != 0) {
+			t.Fatalf("distinctness of %q and %q disagrees with exact comparison", left, right)
+		}
 		less, err := evaluateBuiltinFuzz(ruleengine.OpLessThan, leftValue, rightValue)
 		if err != nil || less != (want < 0) {
 			t.Fatalf("less_than(%q, %q) = %v, %v; oracle %d", left, right, less, err, want)

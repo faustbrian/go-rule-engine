@@ -138,3 +138,54 @@ func assertValue(t *testing.T, value ruleengine.Value, kind ruleengine.Kind, wan
 		t.Fatalf("Interface() = %#v, want %#v", value.Interface(), want)
 	}
 }
+
+func TestContextReplace(t *testing.T) {
+	t.Parallel()
+
+	label := ruleengine.MustPath("label")
+	count := ruleengine.MustPath("count")
+	original, err := ruleengine.NewContext(
+		ruleengine.Fact{Path: label, Value: ruleengine.String("large"), Owner: ruleengine.OwnerSubject},
+		ruleengine.Fact{Path: count, Value: ruleengine.Int(1)},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	next := ruleengine.Fact{Path: count, Value: ruleengine.Int(2), Owner: ruleengine.OwnerResource}
+	updated, err := original.Replace(next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !original.Lookup(count).Equal(ruleengine.Int(1)) || !updated.Lookup(count).Equal(next.Value) {
+		t.Fatal("replacement did not isolate the snapshots")
+	}
+	if owner, ok := updated.Owner(count); !ok || owner != next.Owner {
+		t.Fatal("replacement lost its owner")
+	}
+	if owner, ok := updated.Owner(label); !ok || owner != ruleengine.OwnerSubject || !updated.Lookup(label).Equal(original.Lookup(label)) {
+		t.Fatal("replacement changed an unrelated fact")
+	}
+	if _, err := original.Replace(next, next); !ruleengine.IsCode(err, ruleengine.CodeDuplicateFact) {
+		t.Fatalf("duplicate replacement: %v", err)
+	}
+	if _, err := original.Replace(ruleengine.Fact{Path: ruleengine.MustPath("other"), Value: ruleengine.Null()}); !ruleengine.IsCode(err, ruleengine.CodeInvalidFact) {
+		t.Fatalf("unknown replacement: %v", err)
+	}
+	limits := ruleengine.DefaultLimits()
+	limits.MaxFacts = 2
+	if _, err := original.ReplaceWithLimits(limits, next, ruleengine.Fact{Path: label, Value: ruleengine.Null()}); err != nil {
+		t.Fatalf("replacement incorrectly increased the fact count: %v", err)
+	}
+	limits.MaxFacts = 1
+	if _, err := original.ReplaceWithLimits(limits, next); !ruleengine.IsCode(err, ruleengine.CodeLimitExceeded) {
+		t.Fatalf("snapshot count: %v", err)
+	}
+	limits = ruleengine.DefaultLimits()
+	limits.MaxStringBytes = 2
+	if _, err := original.ReplaceWithLimits(limits, next); !ruleengine.IsCode(err, ruleengine.CodeInvalidFact) {
+		t.Fatalf("unchanged value escaped the new limits: %v", err)
+	}
+	if _, err := original.ReplaceWithLimits(limits, ruleengine.Fact{Path: label, Value: ruleengine.String("ok")}); err != nil {
+		t.Fatalf("discarded value counted against new limits: %v", err)
+	}
+}

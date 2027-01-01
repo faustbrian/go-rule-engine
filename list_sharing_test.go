@@ -285,3 +285,37 @@ func TestCustomOperatorListAccessDoesNotAllocate(t *testing.T) {
 		}
 	}
 }
+
+func TestDistinctScalars(t *testing.T) {
+	t.Parallel()
+
+	values := []ruleengine.Value{
+		ruleengine.Int(1), ruleengine.Float(1), ruleengine.String("1"), ruleengine.Bool(true),
+		ruleengine.Null(), ruleengine.Missing(), mustDecimal(t, "1.00"), mustDecimal(t, "100"),
+		mustDecimal(t, "9007199254740992"), mustDecimal(t, "9007199254740993"),
+	}
+	if !ruleengine.DistinctScalars() {
+		t.Fatal("empty input contains no duplicates")
+	}
+	if !ruleengine.DistinctScalars(values...) {
+		t.Fatal("distinct types or exact decimals were conflated")
+	}
+	for _, duplicate := range []ruleengine.Value{mustDecimal(t, "10e-1"), ruleengine.Int(1), ruleengine.Null()} {
+		if ruleengine.DistinctScalars(append(values, duplicate)...) {
+			t.Fatalf("duplicate accepted: %v", duplicate)
+		}
+	}
+	if ruleengine.DistinctScalars(mustDecimal(t, "-0.00"), mustDecimal(t, "0")) {
+		t.Fatal("signed zero counted twice")
+	}
+	instant := time.Unix(1, 0)
+	if ruleengine.DistinctScalars(ruleengine.Time(instant.UTC()), ruleengine.Time(instant.In(time.FixedZone("east", 3600)))) {
+		t.Fatal("same instant counted twice")
+	}
+	if ruleengine.DistinctScalars(ruleengine.List()) {
+		t.Fatal("list accepted as a scalar")
+	}
+	if text, _ := values[6].DecimalText(); text != "1.00" {
+		t.Fatal("check changed the original decimal")
+	}
+}
