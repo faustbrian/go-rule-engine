@@ -170,6 +170,35 @@ func (v Value) Equal(other Value) bool { return valuesEqual(v, other) }
 
 // listItems returns the shared immutable list storage without copying. Callers
 // inside the package must not modify or expose the returned slice.
+// DistinctScalars reports whether every argument is a non-list value and
+// no two are equal under Value.Equal. It checks membership, not validity:
+// Missing is a scalar here and non-finite floats still need admission checks.
+// The index uses linear space and leaves input order and spelling unchanged.
+func DistinctScalars(values ...Value) bool {
+	seen := make(map[Value]struct{}, len(values))
+	for _, value := range values {
+		switch value.kind {
+		case KindMissing, KindNull, KindBool, KindInt, KindFloat, KindString, KindDuration:
+			// Their native Go keys already implement scalar equality.
+		case KindList:
+			return false
+		case KindDecimal:
+			// Only the lexical spelling is outside decimal equality.
+			number := value.data.(decimalValue)
+			number.text = ""
+			value.data = number
+		case KindTime:
+			instant, _ := value.TimeValue()
+			value = Time(instant.UTC())
+		}
+		if _, exists := seen[value]; exists {
+			return false
+		}
+		seen[value] = struct{}{}
+	}
+	return true
+}
+
 func (v Value) listItems() ([]Value, bool) {
 	values, ok := v.data.([]Value)
 	return values, ok && v.kind == KindList

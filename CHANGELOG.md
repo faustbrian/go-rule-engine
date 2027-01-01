@@ -5,6 +5,15 @@ Keep a Changelog and semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- `DistinctScalars` checks membership duplicates with `Value.Equal` semantics
+  without changing decimal spellings or input order.
+
+- `Context.Replace` and `Context.ReplaceWithLimits` create immutable snapshots
+  from existing paths. Replacements carry their own provenance. Unknown and
+  repeated paths fail without changing the original context.
+
 ### Documentation
 
 - Clarify source contracts for borrowed extensions, cooperative cancellation,

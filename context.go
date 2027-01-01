@@ -70,6 +70,41 @@ func NewContextWithLimits(limits Limits, facts ...Fact) (Context, error) {
 	return result, nil
 }
 
+// Replace constructs a snapshot with DefaultLimits, replacing existing facts
+// by path. Each replacement supplies both the value and the owner.
+func (c Context) Replace(facts ...Fact) (Context, error) {
+	return c.ReplaceWithLimits(DefaultLimits(), facts...)
+}
+
+// ReplaceWithLimits applies NewContextWithLimits admission to the resulting
+// snapshot, including retained values. Paths keep their construction budgets.
+// An absent path returns CodeInvalidFact; repeated paths return CodeDuplicateFact.
+// On failure the result is empty and the original snapshot is unchanged.
+func (c Context) ReplaceWithLimits(limits Limits, facts ...Fact) (Context, error) {
+	result, err := NewContextWithLimits(limits, facts...)
+	if err != nil {
+		return Context{}, err
+	}
+	if len(c.facts) > limits.MaxFacts {
+		return Context{}, newError(CodeLimitExceeded, "too many facts")
+	}
+	for key := range result.facts {
+		if _, exists := c.facts[key]; !exists {
+			return Context{}, newError(CodeInvalidFact, "replacement path is absent")
+		}
+	}
+	for key, existing := range c.facts {
+		if _, replaced := result.facts[key]; replaced {
+			continue
+		}
+		if err := validateValue(existing.Value, limits, 0); err != nil {
+			return Context{}, err
+		}
+		result.facts[key] = existing
+	}
+	return result, nil
+}
+
 // Lookup returns Missing when the path was not supplied.
 func (c Context) Lookup(path Path) Value {
 	fact, ok := c.facts[path.key]
