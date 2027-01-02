@@ -5,6 +5,8 @@ Keep a Changelog and semantic versioning.
 
 ## Unreleased
 
+## 2.3.0 - 2027-01-01
+
 ### Added
 
 - `DistinctScalars` checks membership duplicates with `Value.Equal` semantics
